@@ -1,0 +1,97 @@
+{
+  "name": "app-69d3546b3f408191b187ae1f9f2131d3",
+  "version": "1.0.0",
+  "description": "A powerful MCP connector enabling AI agents to seamlessly interact with TitaPro Project Management. This connector provides structured access to core project management capabilities including workspace creation, task management, project tracking, and workflow organization, allowing AI assistants to help teams plan work, monitor progress, and maintain alignment across projects within TitaPro.",
+  "author": {
+    "name": "Aryavrat Infotech Pvt Ltd",
+    "email": "support@titapro.com",
+    "url": "https://titapro.com"
+  },
+  "interface": {
+    "displayName": "TitaPro",
+    "shortDescription": "Manage projects in TitaPro",
+    "longDescription": "A powerful MCP connector enabling AI agents to seamlessly interact with TitaPro Project Management. This connector provides structured access to core project management capabilities including workspace creation, task management, project tracking, and workflow organization, allowing AI assistants to help teams plan work, monitor progress, and maintain alignment across projects within TitaPro.",
+    "developerName": "Aryavrat Infotech Pvt Ltd",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://titapro.com",
+    "supportURL": "https://titapro.com",
+    "privacyPolicyURL": "https://titapro.com/privacy-policy",
+    "termsOfServiceURL": "https://titapro.com/terms-of-service",
+    "composerIcon": "./assets/icon-48.png",
+    "logo": "./assets/icon-256.png"
+  },
+  "icon": "./assets/icon-256.png",
+  "companion_icon": "./assets/icon-48.png",
+  "mcpServers": "./.mcp.json",
+  "developer": "Aryavrat Infotech Pvt Ltd",
+  "website": "https://titapro.com",
+  "support": "support@titapro.com",
+  "privacy_policy": "https://titapro.com/privacy-policy",
+  "terms_of_service": "https://titapro.com/terms-of-service",
+  "release_notes": "Initial release of the TitaPro MCP plugin.",
+  "extensions": {
+    "com.openai": {
+      "auth": {
+        "type": "oauth"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "TC-P01: Create workspace through ChatGPT with a valid name and description and verify it appears with the correct details.",
+              "prompt": "Create a workspace named \"QA Review Workspace\" in TitaPro with the description \"Workspace for ChatGPT MCP plugin review.\"",
+              "tools_triggered": "create_workspace",
+              "expected_behavior": "Workspace should be created successfully with the correct name and description."
+            },
+            {
+              "description": "TC-P02: Create a project inside an existing workspace and verify project details.",
+              "prompt": "Create a project called \"Website Launch\" inside the \"QA Review Workspace\" workspace in TitaPro.",
+              "tools_triggered": "create_project",
+              "expected_behavior": "Project should be created under the correct workspace."
+            },
+            {
+              "description": "TC-P03: Create a list inside an existing project and verify it appears in the project.",
+              "prompt": "Create a list named \"Sprint 1 Backlog\" inside the \"Website Launch\" project in TitaPro.",
+              "tools_triggered": "create_list",
+              "expected_behavior": "List should be created under the correct project."
+            },
+            {
+              "description": "TC-P04: Create workflow statuses (Open, In Progress, Testing, Completed) and verify workflow configuration.",
+              "prompt": "Create a workflow in TitaPro with the following statuses in order: Open, In Progress, Testing, Completed.",
+              "tools_triggered": "create_workflow",
+              "expected_behavior": "All workflow statuses should be created correctly and in the requested order."
+            },
+            {
+              "description": "TC-P05: Create a task with title, description, priority, due date, and checklist inside the target list and verify task details.",
+              "prompt": "Create a task titled \"Finalize landing page copy\" in the \"Sprint 1 Backlog\" list with description \"Review hero and pricing sections\", priority \"High\", due date \"2026-12-31\", and checklist items: \"Draft hero copy\", \"Update pricing table\", \"Proofread final text\".",
+              "tools_triggered": "create_task",
+              "expected_behavior": "Task should be created in the correct list with all requested information."
+            }
+          ],
+          "negative": [
+            {
+              "description": "TC-N01: Attempt to create a workspace without providing the mandatory workspace name.",
+              "prompt": "Create a new workspace in TitaPro.",
+              "expected_behavior": "System should request the missing name or show proper validation. No blank workspace should be created."
+            },
+            {
+              "description": "TC-N02: Attempt to create a project under a workspace name that does not exist.",
+              "prompt": "Create a project called \"Orphan Project\" inside the workspace \"NonExistent-Workspace-999999\" in TitaPro.",
+              "expected_behavior": "System should identify the invalid workspace and should not create the project under an incorrect workspace."
+            },
+            {
+              "description": "TC-N05: Attempt to create a task with an empty title and invalid due date.",
+              "prompt": "Create a task in the \"Sprint 1 Backlog\" list with an empty title and due date \"invalid-date\".",
+              "expected_behavior": "System should reject invalid mandatory data or request correction. No incomplete or incorrectly saved task should be created."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
