@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "titapro": {
+      "type": "http",
+      "url": "https://pm-mcp.timentask.com/sse"
+    }
+  }
+}
