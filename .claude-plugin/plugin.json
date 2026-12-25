@@ -1,7 +1,7 @@
 {
   "name": "app-69d3546b3f408191b187ae1f9f2131d3",
   "displayName": "TitaPro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A powerful MCP connector enabling AI agents to seamlessly interact with TitaPro Project Management. This connector provides structured access to core project management capabilities including workspace creation, task management, project tracking, and workflow organization, allowing AI assistants to help teams plan work, monitor progress, and maintain alignment across projects within TitaPro.",
   "author": {
     "name": "Aryavrat Infotech Pvt Ltd",
