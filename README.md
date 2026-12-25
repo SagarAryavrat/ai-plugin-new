@@ -1,6 +1,6 @@
-# TitaPro MCP Plugin
+# TitaPro Plugin
 
-The **TitaPro** plugin connects ChatGPT and compatible AI agents to TitaPro Project Management through the Model Context Protocol (MCP). It provides structured access to core project management workflows—including workspace creation, project tracking, list organization, workflow status configuration, and task management—so teams can plan work, track progress, and stay aligned directly from chat.
+The **TitaPro** plugin connects Claude and compatible AI assistants to TitaPro Project Management through the Model Context Protocol (MCP). It provides structured access to core project management workflows—including workspace creation, project tracking, list organization, workflow status configuration, and task management—so teams can plan work, track progress, and stay aligned directly from chat.
 
 ## Features
 
@@ -13,14 +13,12 @@ The **TitaPro** plugin connects ChatGPT and compatible AI agents to TitaPro Proj
 ## Setup
 
 1. Ensure you have an active **TitaPro** account.
-2. Install or enable the **TitaPro** plugin (configured to connect to `https://pm-mcp.timentask.com/sse` via `.mcp.json`).
-3. When prompted on your first request, complete the **OAuth** sign-in flow to authorize ChatGPT to access your TitaPro workspace.
-
-No local installation, API keys, or manual environment configuration is required.
+2. Enable the **TitaPro** plugin from your client directory.
+3. On your first request, complete the **OAuth** sign-in flow in your browser to authorize access to your TitaPro account.
 
 ## How to Use
 
-Once connected, ask ChatGPT to perform actions in TitaPro using natural language. For example:
+Once connected, ask your assistant to perform actions in TitaPro using natural language. For example:
 
 - **Create a workspace:** `Create a workspace named "Product Launch" in TitaPro with the description "Workspace for Q1 launch planning."`
 - **Create a project:** `Create a project called "Website Redesign" inside the "Product Launch" workspace.`
